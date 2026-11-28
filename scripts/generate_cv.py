@@ -6,7 +6,7 @@ from pathlib import Path
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import SimpleDocTemplate, Paragraph, HRFlowable, PageBreak
+from reportlab.platypus import SimpleDocTemplate, Paragraph, HRFlowable, PageBreak, Table, TableStyle
 
 root = Path(__file__).resolve().parents[1]
 output = root / "public" / "Pramay_CV.pdf"
@@ -23,6 +23,8 @@ styles = {
     "small": ParagraphStyle("small", fontName="Helvetica", fontSize=9, leading=12.6, textColor=text, spaceAfter=3),
     "bullet": ParagraphStyle("bullet", fontName="Helvetica", fontSize=9.1, leading=12.6, textColor=text, leftIndent=12, firstLineIndent=-8, spaceAfter=3),
     "paper": ParagraphStyle("paper", fontName="Helvetica", fontSize=8.9, leading=12.3, textColor=text, leftIndent=12, firstLineIndent=-11, spaceAfter=6),
+    "skill_label": ParagraphStyle("skill_label", fontName="Helvetica-Bold", fontSize=9, leading=12.4, textColor=navy),
+    "skill": ParagraphStyle("skill", fontName="Helvetica", fontSize=9, leading=12.4, textColor=text),
 }
 story = []
 def add(style, value): story.append(Paragraph(value, styles[style]))
@@ -30,6 +32,17 @@ def heading(value):
     add("heading", value)
     story.append(HRFlowable(width="100%", thickness=.55, color=colors.HexColor("#b9cbd9"), spaceAfter=5))
 def bullet(value): add("bullet", "&#8226; " + value)
+def skills_table(rows):
+    data = [[Paragraph(label, styles["skill_label"]), Paragraph(value, styles["skill"])] for label, value in rows]
+    table = Table(data, colWidths=[118, A4[0] - 86 - 12 - 118], hAlign="LEFT")
+    table.setStyle(TableStyle([
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+        ("TOPPADDING", (0, 0), (-1, -1), 1.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+    ]))
+    story.append(table)
 def page_footer(canvas, doc):
     canvas.setStrokeColor(colors.HexColor("#d7e0e6"))
     canvas.line(42, 37, A4[0]-42, 37)
@@ -41,6 +54,7 @@ def page_footer(canvas, doc):
 add("name", "Pramay Bhatpahri")
 add("sub", "PhD researcher (thesis submitted) | Computational granular mechanics | Indian Institute of Science, Bengaluru")
 add("small", '<link href="mailto:pramayb@iisc.ac.in">pramayb@iisc.ac.in</link>  |  <link href="https://pramaybaero-droid.github.io/">Academic website</link>  |  <link href="https://orcid.org/0000-0001-8151-9629">ORCID: 0000-0001-8151-9629</link>  |  <link href="https://scholar.google.com/citations?user=w8A1gMUAAAAJ">Google Scholar</link>')
+add("small", "<b>Willing to relocate</b> within India or internationally.")
 heading("RESEARCH PROFILE")
 add("body", "Computational mechanics researcher developing and assessing physically constrained stiffness surrogates from three-dimensional DEM simulations of dense granular assemblies. Main contributions concern early-loading tangent response, contact-law and packing-state sensitivity, dimensional transfer, statistical model assessment, and fragment-stiffness effects. Interested in expanding this work toward experimental granular mechanics and constitutive identification.")
 heading("EDUCATION")
@@ -56,8 +70,16 @@ bullet("<b>Stiffness maps:</b> Calibrated separable tangent-modulus surrogates a
 bullet("<b>Particle modulus and transfer:</b> Modelled particle Young's modulus explicitly. Assessed conditional dimensional similarity and normalized learning representations, including transfer tests on withheld particle-modulus levels.")
 bullet("<b>Breakage sensitivity:</b> Analysed a particle-replacement/growth DEM campaign, varying the imposed fragment-to-parent stiffness ratio and quantifying effective tangent-modulus and pressure-exponent shifts, including pressure-density interaction tests.")
 bullet("<b>Interpretation limits:</b> The fitted relationships describe protocol-specific finite-window tangent properties of dry, cohesionless sphere assemblies; they are neither universal soil laws nor demonstrated fully incremental elastoplastic models. Experimental comparisons in the thesis are qualitative benchmarks.")
-heading("SELECTED METHODS AND SOFTWARE")
-add("body", "<b>CAD modelling:</b> SOLIDWORKS. <b>Engineering analysis / FEM:</b> ANSYS, Abaqus. <b>Open-source DEM:</b> YADE, LAMMPS. <b>Open-source FEM:</b> FEniCS, FreeFEM. <b>Programming:</b> Python, MATLAB. <b>Visualization:</b> ParaView. <b>Modelling and validation:</b> nonlinear least squares, dimensional analysis, AIC/BIC, grouped/leave-one-design-out validation, bootstrap diagnostics, conventional neural networks and other ML surrogates.")
+heading("TECHNICAL SKILLS")
+skills_table([
+    ("Discrete element method", "YADE: specimen preparation to target porosity, stress-controlled triaxial loading, Hertz-Mindlin and Cundall-Strack contact laws; extraction and admissibility screening of early-loading tangent moduli."),
+    ("Finite element analysis", "ANSYS, Abaqus (commercial); FEniCS, FreeFEM (open source)."),
+    ("Programming", "Python, MATLAB."),
+    ("Modelling and statistics", "Constrained nonlinear least squares (trust-region, Levenberg-Marquardt), differential evolution, dimensional analysis, AIC/BIC model selection, grouped K-fold and leave-one-design-out cross-validation, bootstrap and permutation tests."),
+    ("Machine learning", "Neural-network (MLP) regression and other ML surrogate models; transfer tests on withheld particle-modulus levels."),
+    ("CAD and visualisation", "SOLIDWORKS, CATIA V5; ParaView."),
+    ("Experimental mechanics", "Tensile, high-cycle fatigue, Charpy impact and J-integral fracture testing; microhardness, optical microscopy and SEM fractography."),
+])
 story.append(PageBreak())
 heading("PEER-REVIEWED PUBLICATIONS | TWO JOURNAL ARTICLES AND TWO CONFERENCE PAPERS")
 add("paper", '<b>1.</b> B. Pramay and S. Gopalakrishnan. "Separable surrogates for DEM-derived elastic moduli of Hertz-Mindlin and Cundall-Strack granular packings." <i>Computers and Geotechnics</i> <b>200</b>, 108453 (2026). <link href="https://doi.org/10.1016/j.compgeo.2026.108453">doi:10.1016/j.compgeo.2026.108453</link>.')
