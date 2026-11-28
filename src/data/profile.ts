@@ -176,7 +176,7 @@ export const profile = {
   softwareGroups: [
     { label: "CAD modelling", tools: ["SOLIDWORKS", "CATIA V5"] },
     { label: "Engineering analysis / commercial FEM", tools: ["ANSYS", "Abaqus"] },
-    { label: "Open-source DEM", tools: ["YADE", "LAMMPS"] },
+    { label: "Open-source DEM", tools: ["YADE"] },
     { label: "Open-source FEM", tools: ["FEniCS", "FreeFEM"] },
     { label: "Programming", tools: ["Python", "MATLAB"] },
     { label: "Visualization", tools: ["ParaView"] }
