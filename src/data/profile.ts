@@ -43,7 +43,7 @@ export const profile = {
       degree: "Faculty Member, Engineering and Technology",
       institution: "ICFAI University, Raipur",
       detail:
-        "Undergraduate teaching, B.Tech project and laboratory supervision, curriculum development, and student mentoring."
+        "Also served as Examination Controller of the university alongside faculty duties. Undergraduate teaching, B.Tech project and laboratory supervision, curriculum development, and student mentoring."
     }
   ],
   coursework: [
