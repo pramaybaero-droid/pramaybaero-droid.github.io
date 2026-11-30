@@ -10,6 +10,7 @@ const navItems = [
   { label: "CV", href: "#cv" },
   { label: "Earlier Work", href: "#earlier-research" },
   { label: "Training", href: "#training" },
+  { label: "Beyond Research", href: "#beyond-research" },
   { label: "Contact", href: "#contact" }
 ];
 
@@ -35,7 +36,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-graphite-300 text-graphite-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-research-cyan md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-graphite-300 text-graphite-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-research-cyan lg:hidden"
           aria-label="Toggle navigation menu"
           aria-expanded={isOpen}
           onClick={() => setIsOpen((value) => !value)}
@@ -53,12 +54,12 @@ export function Navbar() {
           </span>
         </button>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-graphite-700 transition-colors hover:bg-white/70 hover:text-graphite-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-research-cyan"
+              className="whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-graphite-700 transition-colors hover:bg-white/70 hover:text-graphite-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-research-cyan"
             >
               {item.label}
             </a>
@@ -67,7 +68,7 @@ export function Navbar() {
       </nav>
 
       {isOpen ? (
-        <div className="border-t border-graphite-200 bg-sand-50 px-5 py-3 md:hidden">
+        <div className="border-t border-graphite-200 bg-sand-50 px-5 py-3 lg:hidden">
           <div className="mx-auto grid max-w-6xl gap-1">
             {navItems.map((item) => (
               <a
