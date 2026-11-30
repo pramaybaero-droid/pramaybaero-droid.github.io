@@ -213,6 +213,56 @@ export const profile = {
       detail: "Training course completed; certificate issued 21 September 2013."
     }
   ],
+  beyondResearch: {
+    summary:
+      "Competitive carrom at IISc and in inter-institute meets since 2023: 9 golds, 8 silvers and 4 MVP (most valuable player) awards. Also plays badminton.",
+    groups: [
+      {
+        sport: "Carrom",
+        note: "A tabletop game of striking and colliding discs.",
+        results: [
+          {
+            event: "Inter IISER Sports Meet (representing IISc)",
+            result: "Team silver in 2023, 2024 and 2025"
+          },
+          {
+            event: "Battle of the Boards 2026, IISc-wide carrom tournament open to all departments",
+            result: "Gold in singles, men's doubles and mixed doubles; MVP"
+          },
+          {
+            event: "Battle of the Boards 2024",
+            result: "Gold in singles and mixed doubles, plus a silver"
+          },
+          {
+            event: "Vincere 2025, inter-college sports",
+            result: "Team gold; MVP"
+          },
+          {
+            event: "Spectrum, IISc",
+            result: "Team silver in 2023, 2025 and 2026; MVP in 2025"
+          },
+          {
+            event: "Gandhi Jayanti Sports Meet 2023",
+            result: "Gold in doubles, silver in singles"
+          },
+          {
+            event: "Aerospace Department Sports Meet 2026 (first edition)",
+            result: "Gold in singles and open doubles; MVP"
+          }
+        ]
+      },
+      {
+        sport: "Badminton",
+        note: "",
+        results: [
+          {
+            event: "Aerospace Department Sports Meet 2026 (first edition)",
+            result: "Team silver"
+          }
+        ]
+      }
+    ]
+  },
   technicalSkills: [
     "Finite element method (FEM)",
     "Trust-region least squares",

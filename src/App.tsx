@@ -375,6 +375,44 @@ function App() {
           </div>
         </section>
 
+        <section
+          id="beyond-research"
+          className="scroll-mt-24 border-b border-graphite-200 bg-sand-50 px-5 py-20"
+        >
+          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+            <SectionHeading
+              eyebrow="Beyond research"
+              title="Carrom and badminton"
+              description={profile.beyondResearch.summary}
+            />
+            <div className="space-y-10">
+              {profile.beyondResearch.groups.map((group) => (
+                <div key={group.sport}>
+                  <h3 className="font-serif text-xl font-semibold leading-snug text-graphite-950">
+                    {group.sport}
+                  </h3>
+                  {group.note ? (
+                    <p className="mt-1 text-sm leading-7 text-graphite-600">{group.note}</p>
+                  ) : null}
+                  <ul className="mt-4 divide-y divide-graphite-200 border-y border-graphite-200">
+                    {group.results.map((item) => (
+                      <li
+                        key={item.event}
+                        className="grid gap-1 py-4 sm:grid-cols-[1fr_1fr] sm:gap-6"
+                      >
+                        <p className="text-sm font-semibold leading-6 text-graphite-700">
+                          {item.event}
+                        </p>
+                        <p className="text-sm leading-6 text-graphite-600">{item.result}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="contact" className="scroll-mt-24 bg-white px-5 py-20">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <SectionHeading
