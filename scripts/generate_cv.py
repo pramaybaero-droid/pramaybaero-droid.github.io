@@ -49,7 +49,7 @@ def page_footer(canvas, doc):
     canvas.line(42, 37, A4[0]-42, 37)
     canvas.setFillColor(muted)
     canvas.setFont("Helvetica", 8)
-    canvas.drawString(43, 27, "Pramay Bhatpahri | Academic CV | November 2026")
+    canvas.drawString(43, 27, "Pramay Bhatpahri | Academic CV | December 2026")
     canvas.drawRightString(A4[0]-43, 27, str(doc.page))
 
 add("name", "Pramay Bhatpahri")
@@ -107,6 +107,8 @@ heading("PROFESSIONAL TRAINING AND CERTIFICATIONS")
 add("small", "<b>Computational Engineering &amp; Simulations using Python: FEM &amp; FVM</b> | Instructor-led online course, iHUB DivyaSampark (IIT Roorkee) and Ritvij Bharat Pvt. Ltd. | June–August 2026.")
 add("small", "<b>Finite Element Analysis: Nonlinear Dynamic Response and Soil-Structure Interaction</b> | Five-day short-term course (participation), Centre for Continuing Education, IISc Bengaluru | 15–19 July 2024.")
 add("small", "<b>Mathematics and Computing of Uncertainty Quantification in Model-Based Simulation for Risk-Informed Decision Making</b> | Two-day workshop (participation), Axis Bank Centre for Mathematics and Computing, IISc Bengaluru | 14–15 December 2023.")
+heading("INTERESTS")
+add("small", "<b>Carrom</b> (a tabletop game of striking and colliding discs): 9 golds, 8 silvers and 4 MVP awards in inter-institute and IISc tournaments, 2023–2026, including gold in singles, men's doubles and mixed doubles plus MVP at Battle of the Boards 2026, IISc's institute-wide tournament, and team silver for IISc at the Inter IISER Sports Meet in 2023, 2024 and 2025. <b>Badminton:</b> team silver, Aerospace Department Sports Meet 2026.")
 document = SimpleDocTemplate(str(output), pagesize=A4, leftMargin=43, rightMargin=43, topMargin=37, bottomMargin=50, title="Pramay Bhatpahri - Academic CV", author="Pramay Bhatpahri", pageCompression=1)
 document.build(story, onFirstPage=page_footer, onLaterPages=page_footer)
 if document.page != 2:
