@@ -231,7 +231,7 @@ export const profile = {
           },
           {
             event: "Battle of the Boards 2024",
-            result: "Gold in singles and mixed doubles, plus a silver"
+            result: "Gold in singles and mixed doubles; silver in men's doubles"
           },
           {
             event: "Vincere 2025, inter-college sports",
@@ -243,7 +243,7 @@ export const profile = {
           },
           {
             event: "Gandhi Jayanti Sports Meet 2023",
-            result: "Gold in doubles, silver in singles"
+            result: "Gold in doubles; silver in singles"
           },
           {
             event: "Aerospace Department Sports Meet 2026 (first edition)",
