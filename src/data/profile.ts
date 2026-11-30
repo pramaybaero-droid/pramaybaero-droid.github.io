@@ -195,6 +195,12 @@ export const profile = {
       detail: "Participated in a five-day short-term course."
     },
     {
+      title: "Short course by Prof. Karen E. Daniels (North Carolina State University)",
+      provider: "Indian Institute of Science (IISc), Bengaluru",
+      period: "2023–24",
+      detail: "Taught during Prof. Daniels' Fulbright-Nehru visit to IISc as visiting faculty in Civil and Chemical Engineering. She is an experimental granular physicist known for photoelastic measurements of force chains in granular materials."
+    },
+    {
       title: "Mathematics and Computing of Uncertainty Quantification in Model-Based Simulation for Risk-Informed Decision Making",
       provider: "Axis Bank Centre for Mathematics and Computing, IISc Bengaluru",
       period: "14–15 December 2023",
