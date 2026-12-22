@@ -221,15 +221,19 @@ export const profile = {
   ],
   beyondResearch: {
     summary:
-      "Competitive carrom at IISc and in inter-institute meets since 2023: 9 golds, 8 silvers and 4 MVP (most valuable player) awards. Also plays badminton.",
+      "Competitive carrom at IISc and in inter-institute meets since 2023: 10 golds, 8 silvers and 4 MVP (most valuable player) awards, including team gold for IISc at INCI-IISM 2026. Also plays badminton.",
     groups: [
       {
         sport: "Carrom",
         note: "A tabletop game of striking and colliding discs.",
         results: [
           {
-            event: "Inter IISER Sports Meet (representing IISc)",
-            result: "Team silver in 2023, 2024 and 2025"
+            event: "INCI-IISM 2026, Inter IISER Sports Meet at IISER Mohali (representing IISc)",
+            result: "Team gold"
+          },
+          {
+            event: "Inter IISER Sports Meet 2023–2025 (representing IISc)",
+            result: "Team silver in 2023 (IISER Thiruvananthapuram), 2024 (IISER Pune) and 2025 (NISER Bhubaneswar)"
           },
           {
             event: "Battle of the Boards 2026, IISc-wide carrom tournament open to all departments",
